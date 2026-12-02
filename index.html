@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Прод-Торг — Магазины в Челябинске</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+  body { background: #f5f7fa; color: #1f2937; }
+
+  /* ===== Шапка ===== */
+  header { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08); position: sticky; top: 0; z-index: 100; }
+  .top-bar {
+    background: #0b3d91; color: #fff; padding: 8px 40px;
+    display: flex; justify-content: space-between; font-size: 14px; flex-wrap: wrap; gap: 8px;
+  }
+  .top-bar b { color: #ffd400; }
+  .nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 40px; flex-wrap: wrap; gap: 12px;
+  }
+  .logo { font-size: 26px; font-weight: 800; color: #0b3d91; letter-spacing: .5px; }
+  .logo span { color: #e63946; }
+  .logo small { display: block; font-size: 12px; font-weight: 500; color: #6b7280; letter-spacing: 0; }
+  .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .nav-links a { text-decoration: none; color: #374151; font-weight: 600; font-size: 15px; transition: color .2s; }
+  .nav-links a:hover { color: #e63946; }
+
+  /* ===== Баннер ===== */
+  .hero {
+    background: linear-gradient(120deg, #0b3d91 0%, #1657c9 60%, #e63946 100%);
+    color: #fff; padding: 70px 40px; text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::after { content: "🛒"; position: absolute; right: -20px; bottom: -30px; font-size: 220px; opacity: .08; }
+  .hero h1 { font-size: 44px; margin-bottom: 14px; }
+  .hero h1 span { color: #ffd400; }
+  .hero p { font-size: 19px; max-width: 720px; margin: 0 auto 28px; opacity: .95; line-height: 1.5; }
+
+  /* ===== Кнопка каталога ===== */
+  .btn-catalog {
+    display: inline-block; background: #ffd400; color: #0b3d91;
+    font-size: 22px; font-weight: 800; padding: 18px 50px; border-radius: 12px;
+    text-decoration: none; box-shadow: 0 6px 0 #c9a800;
+    transition: transform .15s, box-shadow .15s; letter-spacing: .5px;
+  }
+  .btn-catalog:hover { transform: translateY(-3px); box-shadow: 0 9px 0 #c9a800; }
+  .btn-catalog:active { transform: translateY(2px); box-shadow: 0 3px 0 #c9a800; }
+
+  /* ===== Общие секции ===== */
+  section { padding: 60px 40px; max-width: 1200px; margin: 0 auto; }
+  .section-title { text-align: center; font-size: 32px; color: #0b3d91; margin-bottom: 10px; }
+  .section-sub { text-align: center; color: #6b7280; margin-bottom: 40px; font-size: 16px; }
+
+  /* ===== Особенности ===== */
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+  .feature {
+    background: #fff; border-radius: 16px; padding: 30px 24px; text-align: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,.06); border-top: 5px solid #ffd400; transition: transform .2s;
+  }
+  .feature:hover { transform: translateY(-6px); }
+  .feature .icon { font-size: 46px; margin-bottom: 14px; }
+  .feature h3 { color: #0b3d91; font-size: 19px; margin-bottom: 10px; }
+  .feature p { color: #4b5563; font-size: 14px; line-height: 1.5; }
+
+  /* ===== Адреса ===== */
+  .shops { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 20px; }
+  .shop {
+    background: #fff; border-radius: 14px; padding: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.06); border-left: 5px solid #e63946;
+  }
+  .shop h3 { color: #0b3d91; font-size: 18px; margin-bottom: 8px; }
+  .shop p { color: #4b5563; font-size: 14px; margin-bottom: 6px; }
+  .shop .time { color: #059669; font-weight: 700; font-size: 14px; }
+
+  /* ===== Подвал ===== */
+  footer { background: #0b3d91; color: #cbd5e1; padding: 36px 40px; text-align: center; font-size: 14px; line-height: 1.8; }
+  footer b { color: #ffd400; }
+
+  @media (max-width: 640px) {
+    .top-bar, .nav { padding: 10px 18px; }
+    .hero { padding: 50px 20px; }
+    .hero h1 { font-size: 28px; }
+    .hero p { font-size: 16px; }
+    .btn-catalog { font-size: 18px; padding: 15px 34px; }
+    section { padding: 40px 18px; }
+    .section-title { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Верхняя полоса -->
+<div class="top-bar">
+  <div>📍 г. Челябинск · <b>12 магазинов</b> в городе</div>
+  <div>📞 <b>8 (351) 44-44-44</b> · Ежедневно 8:00–23:00</div>
+</div>
+
+<!-- Шапка -->
+<header>
+  <div class="nav">
+    <div class="logo">
+      ПРОД-ТОРГ
+      <small>сеть магазинов в Челябинске</small>
+    </div>
+    <nav class="nav-links">
+      <a href="#features">О сети</a>
+      <a href="#shops">Магазины</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Баннер -->
+<section class="hero">
+  <h1>«Прод-Торг» — магазины у дома в Челябинске</h1>
+  <p>Свежие продукты, мясо, колбасы и деликатесы по доступным ценам. 12 магазинов в шаговой доступности.</p>
+  <a href="https://vovaryskin35-sketch.github.io/mysnaylavka74" class="btn-catalog">📖 ОТКРЫТЬ КАТАЛОГ</a>
+</section>
+
+<!-- Особенности -->
+<section id="features">
+  <h2 class="section-title">Почему выбирают «Прод-Торг»</h2>
+  <p class="section-sub">Особенности наших магазинов в Челябинске</p>
+  <div class="features">
+    <div class="feature">
+      <div class="icon">🥩</div>
+      <h3>Свежее мясо каждый день</h3>
+      <p>Собственная мясная витрина: говядина, свинина, птица и баранина. Поставки от фермеров Челябинской области ежедневно утром.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">💵</div>
+      <h3>Доступные цены</h3>
+      <p>Работаем напрямую с производителями — без посредников. Цены ниже средних по городу, ежедневные акции и скидки до 30%.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🏪</div>
+      <h3>12 магазинов у дома</h3>
+      <p>Магазины в каждом районе Челябинска: Тракторозаводский, Курчатовский, Ленинский, Советский, Металлургический и Центральный.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🍖</div>
+      <h3>Своё производство</h3>
+      <p>Собственный цех полуфабрикатов: котлеты, колбаски, пельмени и кулинария — готовим по домашним рецептам каждый день.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Магазины -->
+<section id="shops">
+  <h2 class="section-title">Наши магазины в Челябинске</h2>
+  <p class="section-sub">Приходите — мы рядом с вашим домом</p>
+  <div class="shops">
+    <div class="shop">
+      <h3>Прод-Торг — Тракторозаводский</h3>
+      <p>📍 ул. Комарова, 114</p>
+      <p>🕒 <span class="time">Ежедневно 8:00 – 23:00</span></p>
+    </div>
+    <div class="shop">
+      <h3>Прод-Торг — Курчатовский</h3>
+      <p>📍 ул. Молодогвардейцев, 44</p>
+      <p>🕒 <span class="time">Ежедневно 8:00 – 23:00</span></p>
+    </div>
+    <div class="shop">
+      <h3>Прод-Торг — Ленинский</h3>
+      <p>📍 ул. Гагарина, 28</p>
+      <p>🕒 <span class="time">Ежедневно 8:00 – 23:00</span></p>
+    </div>
+    <div class="shop">
+      <h3>Прод-Торг — Советский</h3>
+      <p>📍 ул. Братьев Кашириных, 130</p>
+      <p>🕒 <span class="time">Ежедневно 8:00 – 23:00</span></p>
+    </div>
+    <div class="shop">
+      <h3>Прод-Торг — Металлургический</h3>
+      <p>📍 ул. Богдана Хмельницкого, 22</p>
+      <p>🕒 <span class="time">Ежедневно 8:00 – 23:00</span></p>
+    </div>
+    <div class="shop">
+      <h3>Прод-Торг — Центральный</h3>
+      <p>📍 ул. Кирова, 90</p>
+      <p>🕒 <span class="time">Ежедневно 8:00 – 23:00</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- Подвал -->
+<footer id="contacts">
+  <b>ПРОД-ТОРГ</b> · Сеть магазинов в Челябинске<br>
+  📞 8 (351) 44-44-44 · ✉️ info@protorg44.ru<br>
+  © 2025 «Прод-Торг». Все права защищены.
+</footer>
+
+</body>
+</html>
